@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心动瞬间 | 随机表白话术</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            50: '#FFF5F7',
+                            100: '#FFE6EB',
+                            200: '#FFCCD5',
+                            300: '#FFB3C1',
+                            400: '#FF8099',
+                            500: '#FF4D73',
+                            600: '#FF3361',
+                            700: '#E6194D',
+                            800: '#CC0033',
+                            900: '#B3002E'
+                        }
+                    },
+                    fontFamily: {
+                        romantic: ['"Dancing Script"', 'cursive', 'sans-serif'],
+                        main: ['"Noto Sans SC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .animate-float-slow {
+                animation: float 8s ease-in-out infinite;
+            }
+            .animate-float-fast {
+                animation: float 4s ease-in-out infinite;
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+    
+    <!-- 引入Google字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-love-50 to-love-100 font-main text-gray-800 overflow-x-hidden">
+    <!-- 装饰性元素 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-10 left-[10%] w-16 h-16 rounded-full bg-love-300/30 animate-float"></div>
+        <div class="absolute top-40 right-[15%] w-20 h-20 rounded-full bg-love-400/20 animate-float-slow"></div>
+        <div class="absolute bottom-20 left-[20%] w-12 h-12 rounded-full bg-love-500/20 animate-float-fast"></div>
+        <div class="absolute bottom-40 right-[10%] w-18 h-18 rounded-full bg-love-600/20 animate-float"></div>
+        <div class="absolute top-1/3 right-[25%] w-10 h-10 rounded-full bg-love-700/20 animate-float-slow"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="relative z-10 container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen">
+        <!-- 标题区域 - 包含署名 -->
+        <header class="text-center mb-12">
+            <h1 class="font-romantic text-[clamp(2.5rem,5vw,4rem)] text-love-700 font-bold mb-4 text-shadow transform transition-all duration-700 hover:scale-105">
+                心动瞬间
+            </h1>
+            <p class="text-love-600 font-romantic text-[clamp(1.2rem,2.5vw,1.5rem)] mb-2">
+                孙渤轩 ❤️ 杨苗
+            </p>
+            <p class="text-gray-600 max-w-lg mx-auto text-[clamp(1rem,2vw,1.2rem)]">
+                每次刷新，都是一句新的告白
+            </p>
+        </header>
+        
+        <!-- 表白卡片 -->
+        <main class="w-full max-w-2xl">
+            <div class="bg-white/80 bg-blur rounded-2xl shadow-xl p-8 md:p-10 border border-love-200/50 transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
+                <!-- 爱心图标 -->
+                <div class="text-center mb-6">
+                    <i class="fa fa-heart text-love-600 text-4xl animate-pulse"></i>
+                </div>
+                
+                <!-- 表白内容 -->
+                <div class="text-center mb-8">
+                    <p id="love-message" class="font-romantic text-[clamp(1.5rem,3vw,2.5rem)] text-gray-800 leading-relaxed transition-all duration-1000">
+                        加载中...
+                    </p>
+                </div>
+                
+                <!-- 操作按钮 -->
+                <div class="flex justify-center gap-4">
+                    <button id="refresh-btn" class="px-6 py-3 bg-love-500 hover:bg-love-600 text-white rounded-full shadow-md transition-all duration-300 flex items-center gap-2 transform hover:scale-105">
+                        <i class="fa fa-refresh"></i>
+                        <span>换一句</span>
+                    </button>
+                    <button id="copy-btn" class="px-6 py-3 bg-white border border-love-300 hover:bg-love-50 text-love-600 rounded-full shadow-md transition-all duration-300 flex items-center gap-2 transform hover:scale-105">
+                        <i class="fa fa-copy"></i>
+                        <span>复制</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- 页脚 -->
+        <footer class="mt-16 text-center text-gray-500 text-sm">
+            <p>❤️ 愿每一份真心都能被温柔以待 ❤️</p>
+            <p class="mt-2">刷新页面或点击"换一句"获取新的表白话术</p>
+        </footer>
+    </div>
+
+    <!-- 复制成功提示 -->
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 flex items-center gap-2 z-50">
+        <i class="fa fa-check-circle"></i>
+        <span>已复制到剪贴板</span>
+    </div>
+
+    <script>
+        // 表白话术库
+        const loveMessages = [
+            "遇见你之后，我再也没想过其他人。",
+            "世界这么大，能遇见你，真好。",
+            "你一笑，我感觉整个世界都亮了。",
+            "我不想做你的眼中人，只想做你的心上人。",
+            "如果可以，我希望余生的每一秒都有你。",
+            "喜欢你，没有什么理由，就是很喜欢。",
+            "你在的时候，你是一切；你不在的时候，一切是你。",
+            "我可能不是最好的，但我会是对你最好的。",
+            "想到能和你共度余生，我就对余生充满期待。",
+            "你知道我最喜欢什么神吗？你的眼神。",
+            "我想牵着你的手，从心动到古稀。",
+            "如果爱情有形状，那一定是你的模样。",
+            "每天早上醒来，看到你和阳光都在，这就是我想要的未来。",
+            "喜欢你这件事，我想了很久，也确定了很久。",
+            "我不是完美的，但我愿意为你成为更好的人。",
+            "你就像一道光，照亮了我所有的黑暗。",
+            "遇到你，我才明白什么是真正的快乐。",
+            "我想和你一起看遍世间风景，尝遍人间百味。",
+            "你的出现，让我觉得以前的等待都是值得的。",
+            "我爱你，不是因为你是谁，而是因为和你在一起时我是谁。",
+            "如果可以，我希望我们的故事能从现在一直写到永远。",
+            "你是我疲惫生活里的英雄梦想。",
+            "一想到你，我就忍不住微笑。",
+            "我想把所有的温柔和偏爱都给你。",
+            "你是我见过最美的风景。",
+            "不管世界变得怎样，只要有你就足够了。",
+            "我喜欢你，胜过所有道理。",
+            "你在我身边的时候，我从来没有羡慕过任何人。",
+            "我想和你有个家，不用很大，有你就好。",
+            "喜欢你，大概就是心里放弃了一千次，却又会在你说一句话时再奋不顾身一万次。",
+            "你的名字，是我见过最美的词语。",
+            "我想和你一起慢慢变老。",
+            "对我而言，你是宇宙中唯一的星星。",
+            "遇见你，是我这辈子最幸运的事。",
+            "我愿意用我的一生来守护你。",
+            "只要能和你在一起，无论做什么我都愿意。",
+            "你让我相信，原来真的有一见钟情。",
+            "我想每天醒来第一个看到的人是你。",
+            "你的笑容，是我见过最治愈的东西。",
+            "我喜欢你，从一而终，认真且怂。",
+            "如果有来生，我还想遇见你。",
+            "你是我生命中最美好的意外。",
+            "我想和你分享我所有的喜怒哀乐。",
+            "有你的地方，就是我的家。",
+            "你让我明白了什么是真正的幸福。",
+            "我愿意为你付出一切，包括我的生命。",
+            "你的拥抱，是我最想要的温暖。",
+            "我想和你一起创造属于我们的回忆。",
+            "你是我唯一想共度余生的人。",
+            "我爱你，胜过爱我自己。",
+            "如果时间可以停留，我希望停在每次见到你的瞬间。",
+            "你的声音，是我听过最动听的旋律。",
+            "就算全世界都反对，我也要和你在一起。",
+            "为了你，我愿意变成更好的自己。",
+            "和你在一起的每一天，都是我生命中最宝贵的日子。",
+            "我想牵着你的手，走过春夏秋冬，走过细水长流。",
+            "你是我藏在心底，不敢轻易言说的温柔。",
+            "遇见你，我的世界才真正变得完整。",
+            "我对你的爱，比星辰还多，比大海还深。",
+            "只要能和你在一起，再平淡的日子也会变得闪闪发光。",
+            "你是我生命中最美的诗，是我余生要写的故事。",
+            "我的心很小，小到只能装下你一个人。",
+            "不管过去多久，我对你的爱只会有增无减。",
+            "我想和你一起，从校服到婚纱，从青春到白头。",
+            "你是我遇到的所有美好里，最美好的那一个。",
+            "为了你，我愿意等待，愿意付出，愿意倾尽所有。",
+            "有你的夜晚，连做梦都是甜的。",
+            "我对你的思念，像潮水一样，日夜不息。",
+            "你是我生命中最温暖的阳光，最温柔的月光。",
+            "我想和你一起，看遍日出日落，尝遍人间烟火。",
+            "爱上你，是我做过最正确的决定。",
+            "你一笑，整个世界都温柔了。",
+            "我愿意用我的一生，去证明我有多爱你。",
+            "你是我生命中最美的意外，是我余生全部的期待。",
+            "我的喜怒哀乐，都由你掌控。",
+            "只要想到你，我就充满了前进的动力。",
+            "我想和你一起慢慢变老，直到我们都走不动路。",
+            "你是我生命中唯一的答案。",
+            "我对你的爱，不会因为时间的流逝而改变。",
+            "有你在身边，我就拥有了全世界。",
+            "你是我这辈子，唯一想娶/嫁的人。",
+            "我愿意用我的一切，去换和你在一起的时光。",
+            "你是我生命中最耀眼的光芒，照亮了我前行的路。",
+            "我想和你一起，创造属于我们的小幸福。",
+            "爱上你，是我这辈子最幸运的事。",
+            "你是我生命中最美的风景，我想一生都欣赏下去。",
+            "我对你的爱，比永远还要远。",
+            "只要能和你在一起，我什么都愿意。",
+            "你是我生命中最温暖的港湾，最坚实的依靠。",
+            "我想和你一起，走过人生的每一个阶段。",
+            "你是我生命中最美好的遇见，是我余生全部的期盼。",
+            "我的心，永远为你敞开。",
+            "我对你的爱，就像呼吸一样自然，不可或缺。",
+            "有你的地方，就是我心中的天堂。",
+            "我想和你一起，看遍世间繁华，也一起经历平淡。",
+            "爱上你，是我这辈子做过最勇敢的事。",
+            "你是我生命中最珍贵的礼物，我会用一生去珍惜。",
+            "我对你的爱，不会因为任何事情而改变。",
+            "只要想到能和你共度余生，我就对未来充满期待。",
+            "你是我生命中最亮丽的色彩，让我的世界不再单调。",
+            "我想和你一起，慢慢品味生活的酸甜苦辣。",
+            "爱上你，是我生命中最美好的开始。",
+            "你是我生命中最重要的人，没有之一。",
+            "我对你的爱，如同星辰大海，永不枯竭。",
+            "有你在身边，每一天都充满了阳光和欢笑。",
+            "我想和你一起，创造属于我们的美好回忆。",
+            "爱上你，是我这辈子最无悔的选择。",
+            "你是我生命中最温暖的存在，让我不再孤单。"
+        ];
+
+        // DOM元素
+        const messageElement = document.getElementById('love-message');
+        const refreshButton = document.getElementById('refresh-btn');
+        const copyButton = document.getElementById('copy-btn');
+        const toastElement = document.getElementById('toast');
+
+        // 随机获取一条表白话术
+        function getRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * loveMessages.length);
+            return loveMessages[randomIndex];
+        }
+
+        // 显示新的表白话术
+        function showNewMessage() {
+            // 添加淡出效果
+            messageElement.style.opacity = '0';
+            
+            // 短暂延迟后更新内容并添加淡入效果
+            setTimeout(() => {
+                messageElement.textContent = getRandomMessage();
+                messageElement.style.opacity = '1';
+            }, 300);
+        }
+
+        // 复制文本到剪贴板
+        function copyToClipboard() {
+            const text = messageElement.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                // 显示提示
+                toastElement.style.opacity = '1';
+                
+                // 3秒后隐藏提示
+                setTimeout(() => {
+                    toastElement.style.opacity = '0';
+                }, 3000);
+            });
+        }
+
+        // 初始化页面
+        window.addEventListener('DOMContentLoaded', () => {
+            // 设置初始消息
+            messageElement.textContent = getRandomMessage();
+            
+            // 添加淡入效果
+            messageElement.style.opacity = '0';
+            setTimeout(() => {
+                messageElement.style.opacity = '1';
+                messageElement.style.transition = 'opacity 0.5s ease-in-out';
+            }, 100);
+        });
+
+        // 事件监听
+        refreshButton.addEventListener('click', showNewMessage);
+        copyButton.addEventListener('click', copyToClipboard);
+    </script>
+</body>
+</html>
+    
